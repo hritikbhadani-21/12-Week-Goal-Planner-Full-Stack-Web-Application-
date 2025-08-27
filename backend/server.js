@@ -29,7 +29,8 @@ const plannerRoutes = require('./routes/plannerRoutes');
 app.use('/api/auth', authRoutes);
 app.use('/api/plans', plannerRoutes); // ✅ match the endpoint with your test
 
-app.use("/api/roadmap", require("./routes/roadmapRoutes"));
+app.use("/api/roadmaps", require("./routes/roadmapRoutes"));
+
 
 
 // Health check

@@ -4,7 +4,7 @@ const {
   addPlan,
   updatePlan,
   deletePlan,
-  generatePlan,   // 👈 new controller for roadmap generation
+  generatePlan,
 } = require("../controllers/plannerController");
 const { protect } = require("../middleware/authMiddleware");
 

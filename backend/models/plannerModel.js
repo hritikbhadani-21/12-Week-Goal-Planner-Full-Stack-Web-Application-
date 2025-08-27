@@ -4,7 +4,7 @@ const plannerSchema = new mongoose.Schema(
   {
     user: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'users', // 👈 matches your users model name
+      ref: 'users', // 👈 make sure your User model is actually named "users"
       required: true,
     },
     title: {
@@ -14,15 +14,15 @@ const plannerSchema = new mongoose.Schema(
     description: {
       type: String,
     },
-    day: {
-      type: String,
-      enum: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    week: {
+      type: Number,
       required: true,
+      min: 1,
+      max: 12, // 👈 because it’s a 12-week planner
     },
-    status: {
-      type: String,
-      enum: ['pending', 'completed'],
-      default: 'pending',
+    completed: {
+      type: Boolean,
+      default: false, // 👈 easier toggle than enum
     },
   },
   {

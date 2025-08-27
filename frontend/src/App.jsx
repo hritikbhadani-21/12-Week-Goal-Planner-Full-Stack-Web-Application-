@@ -7,6 +7,7 @@ import Planner from "./pages/Planner";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
+import Roadmaps from "./pages/Roadmaps";
 
 function App() {
   return (
@@ -34,6 +35,16 @@ function App() {
               </ProtectedRoute>
             }
           />
+
+          <Route
+            path="/roadmaps"
+            element={
+              <ProtectedRoute>
+                <Roadmaps />
+              </ProtectedRoute>
+            }
+          />
+
         </Routes>
       </Router>
     </AuthProvider>
